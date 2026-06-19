@@ -323,8 +323,7 @@ class P1P2DashboardComplianceController extends Controller
             ->where(function ($q) {
                 $q->where('ch.is_test_call', 0)->orWhereNull('ch.is_test_call');
             })
-            ->distinct('ch.call_history_id')
-            ->count('ch.call_history_id');
+            ->count();
     }
 
     /**
